@@ -1,3 +1,4 @@
 # Vercel build output
 dist/
 .vercel
+.env*
