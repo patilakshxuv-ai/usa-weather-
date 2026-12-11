@@ -34,12 +34,12 @@ export default function PrivacyPage() {
 
       <h2>Cookies, analytics, and advertising</h2>
       <p>
-        This website may use cookies or similar technologies for site
-        functionality, audience measurement, security, and advertising. If
-        Google AdSense or another advertising provider serves ads here, that
-        provider may use cookies, web beacons, IP addresses, or similar
-        technologies to select and measure ads, including personalized ads
-        where permitted and where you have given any consent required by law.
+        This website is configured with Google AdSense ad units. If an ad is
+        served, Google or another advertising provider may use cookies, web
+        beacons, IP addresses, or similar technologies to select and measure
+        ads, including personalized ads where permitted and where you have
+        given any consent required by law. Ad delivery depends on account
+        approval and availability.
       </p>
       <p>
         Google’s use of advertising cookies is subject to Google’s own policies.
@@ -59,9 +59,12 @@ export default function PrivacyPage() {
         choices.
       </p>
       <p>
-        If we serve personalized ads to visitors in the EEA, UK, or Switzerland,
-        we will use a Google-certified consent management platform where
-        required. See the separate{" "}
+        Google requires publishers to use a Google-certified consent
+        management platform for ads shown to visitors in the EEA, UK, and
+        Switzerland where applicable. The publisher must configure the
+        required consent controls in AdSense before serving ads that require
+        consent in those regions. This policy page is a disclosure, not a
+        consent mechanism. See the separate{" "}
         <a href="/cookies">Cookies &amp; Advertising Policy</a> for more detail.
       </p>
 

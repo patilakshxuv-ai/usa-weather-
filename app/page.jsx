@@ -1,5 +1,6 @@
 import Link from "next/link";
 import WeatherSearch from "./ui/weather-search";
+import AdUnit from "./ui/ad-unit";
 
 const cities = [
   ["New York", "new-york"],
@@ -50,7 +51,7 @@ export default function HomePage() {
       </section>
 
       <div className="ad-wrap" aria-label="Advertisement">
-        <div className="ad-slot" />
+        <AdUnit />
       </div>
 
       <section className="section" id="cities">
@@ -75,6 +76,14 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <div className="ad-wrap" aria-label="Advertisement">
+        <AdUnit
+          format="fluid"
+          layoutKey="-6t+ed+2i-1n-4w"
+          slot="7618032841"
+        />
+      </div>
 
       <section className="feature-band" id="about">
         <div>
@@ -109,6 +118,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="ad-wrap" aria-label="Advertisement">
+        <AdUnit format="auto" slot="7650656586" fullWidthResponsive />
+      </div>
 
       <section className="app-cta">
         <div className="eyebrow">WEATHER AND FORECAST FOR ANDROID</div>

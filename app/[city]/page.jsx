@@ -1,4 +1,5 @@
 import WeatherSearch from "../ui/weather-search";
+import AdUnit from "../ui/ad-unit";
 
 const cities = [
   ["new-york", "New York"],
@@ -44,6 +45,14 @@ export default async function CityPage({ params }) {
       <div className="eyebrow">CITY WEATHER FORECAST</div>
       <h1>{name} Weather Forecast</h1>
       <WeatherSearch initialCity={name} />
+      <div className="ad-wrap" aria-label="Advertisement">
+        <AdUnit
+          layout="in-article"
+          format="fluid"
+          slot="7697748881"
+          textAlign="center"
+        />
+      </div>
       <p className="disclaimer">
         Forecasts are estimates and may change. For official alerts and
         emergency information, consult the National Weather Service.

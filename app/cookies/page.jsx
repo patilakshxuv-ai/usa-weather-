@@ -18,12 +18,13 @@ export default function CookiesPage() {
 
       <h2>Advertising cookies</h2>
       <p>
-        When advertising is enabled, Google and other vendors may use cookies
-        or similar technologies to serve, personalize, limit, and measure ads.
-        These technologies may use information about this and other websites
-        you visit. Personalized advertising is used only where allowed and
-        subject to any consent required by law. Third-party vendors’ use of
-        information is governed by their own privacy policies.
+        This website is configured with Google AdSense ad units. If an ad is
+        served, Google and other vendors may use cookies or similar
+        technologies to serve, personalize, limit, and measure ads. These
+        technologies may use information about this and other websites you
+        visit. Personalized advertising is used only where allowed and subject
+        to any consent required by law. Third-party vendors’ use of information
+        is governed by their own privacy policies.
       </p>
       <p>
         Manage Google ad personalization in{" "}
@@ -43,12 +44,13 @@ export default function CookiesPage() {
 
       <h2>Consent in the EEA, UK, and Switzerland</h2>
       <p>
-        Where required, visitors in the European Economic Area, United Kingdom,
-        and Switzerland will be asked for consent before non-essential
-        advertising cookies or personalized ads are used. You may withdraw or
-        change consent through the consent controls provided on the site, where
-        available. Essential technologies needed to provide or secure the
-        service may still operate.
+        Google requires publishers to use a Google-certified consent
+        management platform for ads shown in the European Economic Area, United
+        Kingdom, and Switzerland where applicable. The publisher must configure
+        the required consent controls in AdSense before serving ads that
+        require consent in those regions. This policy page is a disclosure, not
+        a consent mechanism. Essential technologies needed to provide or secure
+        the service may still operate.
       </p>
 
       <h2>Managing cookies</h2>
