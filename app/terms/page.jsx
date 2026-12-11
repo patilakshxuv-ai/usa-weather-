@@ -1,9 +1,11 @@
 import { PolicyContent } from "../ui/policy-content";
+import { pageMetadata } from "../ui/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Use",
   description: "Terms governing use of WeatherNow USA.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

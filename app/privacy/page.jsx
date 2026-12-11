@@ -1,10 +1,12 @@
 import { PolicyContent } from "../ui/policy-content";
+import { pageMetadata } from "../ui/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "Learn how WeatherNow USA handles information, cookies, analytics, and advertising, including Google AdSense.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

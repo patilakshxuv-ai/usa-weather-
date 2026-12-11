@@ -5,10 +5,41 @@ import { popularCities } from "./ui/locations";
 
 const appUrl =
   "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
+const siteUrl = "https://weathernow-usa-vercel.vercel.app";
 
 export default function HomePage() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${siteUrl}/#website`,
+                url: siteUrl,
+                name: "WeatherNow USA",
+                description:
+                  "Local weather conditions and three-day forecasts for cities across the United States.",
+                inLanguage: "en-US",
+              },
+              {
+                "@type": "SoftwareApplication",
+                "@id": `${siteUrl}/#android-app`,
+                name: "Weather and Forecast",
+                operatingSystem: "Android",
+                applicationCategory: "WeatherApplication",
+                installUrl: appUrl,
+                url: appUrl,
+                description:
+                  "Weather and forecast information for checking conditions on Android.",
+              },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="hero">
         <div className="eyebrow">LOCAL WEATHER • UNITED STATES</div>
         <h1>

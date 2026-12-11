@@ -1,6 +1,7 @@
 import WeatherSearch from "../ui/weather-search";
 import AdUnit from "../ui/ad-unit";
 import { popularCities } from "../ui/locations";
+import { pageMetadata } from "../ui/seo";
 
 export function generateStaticParams() {
   return popularCities.map(({ slug }) => ({ city: slug }));
@@ -15,10 +16,11 @@ export async function generateMetadata({ params }) {
   const name =
     cityBySlug(city)?.name ||
     city.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
-  return {
+  return pageMetadata({
     title: `${name} Weather Forecast & Local Conditions`,
-    description: `Check current weather conditions and a 3-day forecast for ${name}.`,
-  };
+    description: `Check current weather conditions and a 3-day forecast for ${name}, United States.`,
+    path: `/${city}`,
+  });
 }
 
 export default async function CityPage({ params }) {

@@ -1,10 +1,12 @@
 import { PolicyContent } from "../ui/policy-content";
+import { pageMetadata } from "../ui/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Cookies & Advertising Policy",
   description:
     "How WeatherNow USA and its advertising partners use cookies and how to manage ad personalization.",
-};
+  path: "/cookies",
+});
 
 export default function CookiesPage() {
   return (

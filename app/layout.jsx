@@ -11,7 +11,25 @@ export const metadata = {
     template: "%s | WeatherNow USA",
   },
   description:
-    "Check local weather conditions and a 3-day forecast for cities across the United States.",
+    "Check live weather conditions and a 3-day forecast for popular cities across the United States.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    title: "WeatherNow USA | Local Weather & 3-Day Forecast",
+    description:
+      "Check live weather conditions and a 3-day forecast for popular cities across the United States.",
+    url: "/",
+    siteName: "WeatherNow USA",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: "WeatherNow USA | Local Weather & 3-Day Forecast",
+    description:
+      "Check live weather conditions and a 3-day forecast for popular cities across the United States.",
+  },
   robots: { index: true, follow: true },
   verification: {
     google: "SdkcGnZ0TJqAQD-XSaxdFHs3NhHoQCtlBqXM9RdpTBs",

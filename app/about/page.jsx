@@ -1,8 +1,11 @@
-export const metadata = {
+import { pageMetadata } from "../ui/seo";
+
+export const metadata = pageMetadata({
   title: "About WeatherNow USA",
   description:
     "WeatherNow USA helps you check local conditions and short-range forecasts for cities across the United States.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
