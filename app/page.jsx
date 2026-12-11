@@ -1,0 +1,118 @@
+import Link from "next/link";
+import WeatherSearch from "./ui/weather-search";
+
+const cities = [
+  ["New York", "new-york"],
+  ["Los Angeles", "los-angeles"],
+  ["Chicago", "chicago"],
+  ["Houston", "houston"],
+  ["Miami", "miami"],
+  ["Dallas", "dallas"],
+  ["Seattle", "seattle"],
+  ["Boston", "boston"],
+  ["Phoenix", "phoenix"],
+  ["San Francisco", "san-francisco"],
+  ["Atlanta", "atlanta"],
+  ["Denver", "denver"],
+];
+
+const appUrl =
+  "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
+
+export default function HomePage() {
+  return (
+    <main>
+      <section className="hero">
+        <div className="eyebrow">LOCAL WEATHER • UNITED STATES</div>
+        <h1>
+          Know your weather.
+          <br />
+          <span>Plan your next three days.</span>
+        </h1>
+        <p className="hero-copy">
+          Search a city to explore current weather conditions and a 3-day
+          forecast. Simple weather information for everyday plans.
+        </p>
+        <WeatherSearch />
+        <div className="trust-line">
+          Search US cities · 3-day forecast · Mobile-friendly
+        </div>
+      </section>
+
+      <div className="ad-wrap" aria-label="Advertisement">
+        <div className="ad-slot" />
+      </div>
+
+      <section className="section" id="cities">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">EXPLORE LOCAL WEATHER</div>
+            <h2>Popular US cities</h2>
+          </div>
+          <p>Choose a location to see its weather forecast.</p>
+        </div>
+        <div className="city-grid">
+          {cities.map(([name, slug]) => (
+            <Link className="city-card" href={`/${slug}`} key={slug}>
+              <span className="city-icon" aria-hidden="true">
+                ⌖
+              </span>
+              <span>{name}</span>
+              <span className="arrow" aria-hidden="true">
+                ↗
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="feature-band" id="about">
+        <div>
+          <div className="eyebrow">WEATHER AT A GLANCE</div>
+          <h2>Make everyday plans with more confidence.</h2>
+          <p>
+            Check local conditions and look ahead with a three-day forecast
+            before commuting, travelling or planning outdoor activities.
+          </p>
+        </div>
+        <div className="feature-list">
+          <div>
+            ☁️{" "}
+            <span>
+              <b>Local conditions</b>
+              <small>Look up weather for a selected city.</small>
+            </span>
+          </div>
+          <div>
+            📅{" "}
+            <span>
+              <b>3-day forecast</b>
+              <small>See upcoming conditions for the next three days.</small>
+            </span>
+          </div>
+          <div>
+            📱{" "}
+            <span>
+              <b>Take it with you</b>
+              <small>Get the Android app for convenient weather checks.</small>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="app-cta">
+        <div className="eyebrow">WEATHER AND FORECAST FOR ANDROID</div>
+        <h2>Your weather companion, wherever you go.</h2>
+        <p>Get the Weather and Forecast app on Google Play.</p>
+        <a
+          className="button button-light"
+          href={appUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Get it on Google Play ↗
+        </a>
+      </section>
+    </main>
+  );
+}
