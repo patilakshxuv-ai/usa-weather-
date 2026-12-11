@@ -1,21 +1,7 @@
 import Link from "next/link";
 import WeatherSearch from "./ui/weather-search";
 import AdUnit from "./ui/ad-unit";
-
-const cities = [
-  ["New York", "new-york"],
-  ["Los Angeles", "los-angeles"],
-  ["Chicago", "chicago"],
-  ["Houston", "houston"],
-  ["Miami", "miami"],
-  ["Dallas", "dallas"],
-  ["Seattle", "seattle"],
-  ["Boston", "boston"],
-  ["Phoenix", "phoenix"],
-  ["San Francisco", "san-francisco"],
-  ["Atlanta", "atlanta"],
-  ["Denver", "denver"],
-];
+import { popularCities } from "./ui/locations";
 
 const appUrl =
   "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
@@ -63,7 +49,7 @@ export default function HomePage() {
           <p>Choose a location to see its weather forecast.</p>
         </div>
         <div className="city-grid">
-          {cities.map(([name, slug]) => (
+          {popularCities.map(({ name, slug }) => (
             <Link className="city-card" href={`/${slug}`} key={slug}>
               <span className="city-icon" aria-hidden="true">
                 ⌖

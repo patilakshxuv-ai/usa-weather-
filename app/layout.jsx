@@ -2,6 +2,7 @@ import "./globals.css";
 import Script from "next/script";
 import Header from "./ui/header";
 import Footer from "./ui/footer";
+import ScrollControls from "./ui/scroll-controls";
 
 export const metadata = {
   metadataBase: new URL("https://weathernow-usa-vercel.vercel.app"),
@@ -52,6 +53,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
         <Header />
         {children}
         <Footer />
+        <ScrollControls />
       </body>
     </html>
   );

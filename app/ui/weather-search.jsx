@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { findPopularCityByName } from "./locations";
+
+const FORECAST_CACHE_MS = 5 * 60 * 1000;
+const locationCache = new Map();
+const forecastCache = new Map();
 
 const descriptions = {
   0: ["Clear sky", "☀️"],
@@ -36,20 +41,58 @@ function displayTemperature(value, unit = "°C") {
   return `${Math.round(value)}${unit}`;
 }
 
-export default function WeatherSearch({ initialCity = "" }) {
+function getCachedValue(cache, key, maxAge = FORECAST_CACHE_MS) {
+  const entry = cache.get(key);
+  if (!entry || Date.now() - entry.savedAt > maxAge) {
+    cache.delete(key);
+    return null;
+  }
+  return entry.value;
+}
+
+function saveCachedValue(cache, key, value) {
+  if (!cache.has(key) && cache.size >= 50) {
+    cache.delete(cache.keys().next().value);
+  }
+  cache.set(key, { savedAt: Date.now(), value });
+}
+
+function forecastKey(latitude, longitude) {
+  return `${latitude.toFixed(3)},${longitude.toFixed(3)}`;
+}
+
+function labelLocation(location) {
+  return (
+    location.label ||
+    [location.name, location.admin1 || location.region, location.country]
+      .filter((part, index, list) => part && list.indexOf(part) === index)
+      .join(", ")
+  );
+}
+
+export default function WeatherSearch({
+  initialCity = "",
+  initialLocation = null,
+}) {
   const [query, setQuery] = useState(initialCity);
   const [place, setPlace] = useState(null);
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const requestId = useRef(0);
+  const activeRequest = useRef(null);
 
   useEffect(() => {
     if (initialCity) {
-      search(initialCity);
+      search(initialCity, initialLocation);
     }
-  }, [initialCity]);
+    return () => {
+      requestId.current += 1;
+      activeRequest.current?.abort();
+    };
+  }, [initialCity, initialLocation]);
 
-  async function loadForecast(latitude, longitude, locationName) {
+  async function loadForecast(latitude, longitude, signal) {
     const params = new URLSearchParams({
       latitude: String(latitude),
       longitude: String(longitude),
@@ -62,7 +105,7 @@ export default function WeatherSearch({ initialCity = "" }) {
     });
     const response = await fetch(
       `https://api.open-meteo.com/v1/forecast?${params}`,
-      { signal: AbortSignal.timeout(15000) },
+      { signal },
     );
     if (!response.ok) {
       throw new Error(
@@ -73,53 +116,98 @@ export default function WeatherSearch({ initialCity = "" }) {
     if (!data.current || !data.daily?.time?.length) {
       throw new Error("Weather data is temporarily unavailable. Please try again.");
     }
-    setPlace(locationName);
-    setWeather(data);
+    return data;
   }
 
-  async function search(city) {
+  async function search(city, knownLocation = null) {
     const requestedCity = city.trim();
     if (!requestedCity) {
       setError("Enter a city name to search.");
       return;
     }
 
+    activeRequest.current?.abort();
+    const request = new AbortController();
+    activeRequest.current = request;
+    const currentRequestId = ++requestId.current;
+    const timeoutId = setTimeout(
+      () => request.abort(new DOMException("Weather request timed out.", "TimeoutError")),
+      10000,
+    );
+
     setLoading(true);
     setError("");
+    let cachedForecast = null;
     try {
-      const params = new URLSearchParams({
-        name: requestedCity,
-        count: "1",
-        language: "en",
-        format: "json",
-      });
-      const response = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?${params}`,
-        { signal: AbortSignal.timeout(15000) },
+      const locationKey = requestedCity.toLocaleLowerCase();
+      let location =
+        knownLocation ||
+        findPopularCityByName(requestedCity) ||
+        getCachedValue(locationCache, locationKey, 24 * 60 * 60 * 1000);
+
+      if (!location) {
+        const params = new URLSearchParams({
+          name: requestedCity,
+          count: "1",
+          language: "en",
+          format: "json",
+        });
+        const response = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?${params}`,
+          { signal: request.signal },
+        );
+        if (!response.ok) {
+          throw new Error(
+            `Location service returned ${response.status}. Please try again.`,
+          );
+        }
+        const data = await response.json();
+        location = data.results?.[0];
+        if (!location) {
+          throw new Error("We couldn't find that city. Try another location.");
+        }
+        saveCachedValue(locationCache, locationKey, location);
+      }
+
+      if (currentRequestId !== requestId.current) return;
+      const label = labelLocation(location);
+      const key = forecastKey(location.latitude, location.longitude);
+      cachedForecast = getCachedValue(forecastCache, key);
+      if (cachedForecast) {
+        setPlace(label);
+        setWeather(cachedForecast);
+        setLoading(false);
+      }
+
+      const freshForecast = await loadForecast(
+        location.latitude,
+        location.longitude,
+        request.signal,
       );
-      if (!response.ok) {
-        throw new Error(
-          `Location service returned ${response.status}. Please try again.`,
+      if (currentRequestId !== requestId.current) return;
+      saveCachedValue(forecastCache, key, freshForecast);
+      setPlace(label);
+      setWeather(freshForecast);
+    } catch (reason) {
+      if (currentRequestId !== requestId.current || request.signal.aborted && request.signal.reason?.name === "AbortError") {
+        return;
+      }
+      if (cachedForecast) {
+        setError("Live refresh failed; showing the recently saved forecast.");
+      } else {
+        setWeather(null);
+        setError(
+          request.signal.reason?.name === "TimeoutError"
+            ? "The weather service took too long to respond. Please try again."
+            : reason.message || "Weather data is temporarily unavailable.",
         );
       }
-      const data = await response.json();
-      const result = data.results?.[0];
-      if (!result) {
-        throw new Error("We couldn't find that city. Try another location.");
-      }
-      const label = [result.name, result.admin1, result.country]
-        .filter((part, index, list) => part && list.indexOf(part) === index)
-        .join(", ");
-      await loadForecast(result.latitude, result.longitude, label);
-    } catch (reason) {
-      setWeather(null);
-      setError(
-        reason.name === "TimeoutError"
-          ? "The weather service took too long to respond. Please try again."
-          : reason.message || "Weather data is temporarily unavailable.",
-      );
     } finally {
-      setLoading(false);
+      clearTimeout(timeoutId);
+      if (currentRequestId === requestId.current) {
+        setLoading(false);
+        activeRequest.current = null;
+      }
     }
   }
 

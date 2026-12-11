@@ -1,29 +1,19 @@
 import WeatherSearch from "../ui/weather-search";
 import AdUnit from "../ui/ad-unit";
-
-const cities = [
-  ["new-york", "New York"],
-  ["los-angeles", "Los Angeles"],
-  ["chicago", "Chicago"],
-  ["houston", "Houston"],
-  ["miami", "Miami"],
-  ["dallas", "Dallas"],
-  ["seattle", "Seattle"],
-  ["boston", "Boston"],
-  ["phoenix", "Phoenix"],
-  ["san-francisco", "San Francisco"],
-  ["atlanta", "Atlanta"],
-  ["denver", "Denver"],
-];
+import { popularCities } from "../ui/locations";
 
 export function generateStaticParams() {
-  return cities.map(([city]) => ({ city }));
+  return popularCities.map(({ slug }) => ({ city: slug }));
+}
+
+function cityBySlug(slug) {
+  return popularCities.find((city) => city.slug === slug);
 }
 
 export async function generateMetadata({ params }) {
   const { city } = await params;
   const name =
-    cities.find(([slug]) => slug === city)?.[1] ||
+    cityBySlug(city)?.name ||
     city.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
   return {
     title: `${name} Weather Forecast & Local Conditions`,
@@ -33,8 +23,9 @@ export async function generateMetadata({ params }) {
 
 export default async function CityPage({ params }) {
   const { city } = await params;
+  const selectedCity = cityBySlug(city);
   const name =
-    cities.find(([slug]) => slug === city)?.[1] ||
+    selectedCity?.name ||
     city.replaceAll("-", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
   return (
@@ -44,7 +35,7 @@ export default async function CityPage({ params }) {
       </a>
       <div className="eyebrow">CITY WEATHER FORECAST</div>
       <h1>{name} Weather Forecast</h1>
-      <WeatherSearch initialCity={name} />
+      <WeatherSearch initialCity={name} initialLocation={selectedCity} />
       <div className="ad-wrap" aria-label="Advertisement">
         <AdUnit
           layout="in-article"
