@@ -34,6 +34,16 @@ export default function HomePage() {
           forecast. Simple weather information for everyday plans.
         </p>
         <WeatherSearch />
+        <a
+          className="app-download-button"
+          href={appUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span aria-hidden="true">▶</span>
+          Download the Android app on Google Play
+          <span aria-hidden="true">↗</span>
+        </a>
         <div className="trust-line">
           Search US cities · 3-day forecast · Mobile-friendly
         </div>
