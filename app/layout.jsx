@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import Header from "./ui/header";
 import Footer from "./ui/footer";
 
@@ -14,12 +15,20 @@ export const metadata = {
   verification: {
     google: "SdkcGnZ0TJqAQD-XSaxdFHs3NhHoQCtlBqXM9RdpTBs",
   },
+  other: {
+    "google-adsense-account": "ca-pub-7950440884088062",
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en-US">
       <body>
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950440884088062"
+          strategy="beforeInteractive"
+          crossOrigin="anonymous"
+        />
         <Header />
         {children}
         <Footer />
