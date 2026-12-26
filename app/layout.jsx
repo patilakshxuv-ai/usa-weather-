@@ -54,11 +54,6 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
           src="https://www.googletagmanager.com/gtm.js?id=GTM-MB32HMJP"
           strategy="beforeInteractive"
         />
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950440884088062"
-          strategy="beforeInteractive"
-          crossOrigin="anonymous"
-        />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-MB32HMJP"
