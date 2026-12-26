@@ -24,6 +24,7 @@ const siteUrl = "https://weathernow-usa-vercel.vercel.app";
 export default function HomePage() {
   return (
     <main>
+      {/* Keep the original screenshot-matched homepage flow; detailed SEO content stays on dedicated pages. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
