@@ -15,6 +15,7 @@ export default function Footer() {
         <a href="/privacy">Privacy</a>
         <a href="/cookies">Cookies &amp; Ads</a>
         <a href="/terms">Terms</a>
+        <a href="/weather-guides">Weather Guide</a>
         <a href="/about">About</a>
         <a href="mailto:patilakshxuv@gmail.com">Contact</a>
       </div>

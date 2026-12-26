@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   if (!selectedCity) return {};
   return pageMetadata({
     title: `${selectedCity.name}, ${selectedCity.region} Weather & 3-Day Forecast`,
-    description: `See current weather conditions, temperature, humidity, wind and the next three days of forecast for ${selectedCity.name}, ${selectedCity.region}.`,
+    description: `Current conditions and a three-day forecast for ${selectedCity.name}, ${selectedCity.region}: temperature, humidity, wind and precipitation probability.`,
     path: `/${city}`,
   });
 }
@@ -29,15 +29,16 @@ export async function generateMetadata({ params }) {
 const conditions = {
   0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
   45: "Fog", 48: "Depositing rime fog", 51: "Light drizzle", 53: "Drizzle",
-  55: "Dense drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
-  71: "Light snow", 73: "Snow", 75: "Heavy snow", 80: "Rain showers",
-  81: "Rain showers", 82: "Heavy rain showers", 85: "Snow showers",
-  86: "Heavy snow showers", 95: "Thunderstorm", 96: "Thunderstorm with hail",
-  99: "Thunderstorm with heavy hail",
+  55: "Dense drizzle", 56: "Freezing drizzle", 57: "Dense freezing drizzle",
+  61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain",
+  67: "Heavy freezing rain", 71: "Light snow", 73: "Snow", 75: "Heavy snow",
+  77: "Snow grains", 80: "Rain showers", 81: "Rain showers",
+  82: "Violent rain showers", 85: "Snow showers", 86: "Heavy snow showers",
+  95: "Thunderstorm", 96: "Thunderstorm with hail", 99: "Thunderstorm with heavy hail",
 };
 
 function temperature(value, unit) {
-  return `${Math.round(value)}${unit || "°C"}`;
+  return Number.isFinite(value) ? `${Math.round(value)}${unit || "°F"}` : "—";
 }
 
 async function getCityForecast(city) {
@@ -46,17 +47,28 @@ async function getCityForecast(city) {
     longitude: String(city.longitude),
     current: "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+    temperature_unit: "fahrenheit",
+    wind_speed_unit: "mph",
+    precipitation_unit: "inch",
     timezone: "auto",
     forecast_days: "3",
   });
+
   try {
     const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`, {
       next: { revalidate: 1800 },
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) return null;
+
     const data = await response.json();
-    return data.current && data.daily?.time?.length ? data : null;
+    const validCurrent = Number.isFinite(data.current?.temperature_2m);
+    const validDaily = Array.isArray(data.daily?.time) &&
+      data.daily.time.length === 3 &&
+      Array.isArray(data.daily?.temperature_2m_max) &&
+      Array.isArray(data.daily?.temperature_2m_min);
+
+    return validCurrent && validDaily ? data : null;
   } catch {
     return null;
   }
@@ -64,7 +76,10 @@ async function getCityForecast(city) {
 
 function dateLabel(date) {
   return new Intl.DateTimeFormat("en-US", {
-    weekday: "long", month: "short", day: "numeric", timeZone: "UTC",
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
   }).format(new Date(`${date}T12:00:00Z`));
 }
 
@@ -74,7 +89,8 @@ export default async function CityPage({ params }) {
   if (!city) notFound();
 
   const weather = await getCityForecast(city);
-  const unit = weather?.current_units?.temperature_2m || "°C";
+  const temperatureUnit = weather?.current_units?.temperature_2m || "°F";
+  const windUnit = weather?.current_units?.wind_speed_10m || "mph";
 
   return (
     <main className="result-main">
@@ -82,30 +98,32 @@ export default async function CityPage({ params }) {
       <div className="eyebrow">LOCAL CONDITIONS · {city.region.toUpperCase()}</div>
       <h1>{city.name}, {city.region} Weather Forecast</h1>
       <p className="hero-copy">
-        Check the latest available conditions for {city.name}, then review the
-        three-day outlook for temperature and the chance of precipitation.
+        Current weather observations and a three-day outlook for {city.name},
+        { " " }{city.region}. Review temperature, humidity, wind and the daily
+        chance of precipitation before making plans.
       </p>
 
       {weather ? (
         <section className="server-weather" aria-labelledby="current-weather-heading">
-          <div className="eyebrow">CURRENT WEATHER</div>
-          <h2 id="current-weather-heading">{city.name} right now</h2>
+          <div className="eyebrow">LATEST AVAILABLE WEATHER DATA</div>
+          <h2 id="current-weather-heading">{city.name} current conditions</h2>
           <div className="current-card">
             <div>
               <span className="weather-icon" aria-hidden="true">🌤️</span>
               <p>{conditions[weather.current.weather_code] || "Current conditions"}</p>
-              <p>Feels like {temperature(weather.current.apparent_temperature, unit)}</p>
+              <p>Feels like {temperature(weather.current.apparent_temperature, temperatureUnit)}</p>
             </div>
             <div>
-              <h2>{temperature(weather.current.temperature_2m, unit)}</h2>
+              <h2>{temperature(weather.current.temperature_2m, temperatureUnit)}</h2>
               <p>
                 Humidity {weather.current.relative_humidity_2m}% · Wind{" "}
-                {Math.round(weather.current.wind_speed_10m)}{" "}
-                {weather.current_units.wind_speed_10m}
+                {Math.round(weather.current.wind_speed_10m)} {windUnit}
               </p>
+              <p>Precipitation now: {weather.current.precipitation ?? "—"} {weather.current_units.precipitation || "in"}</p>
             </div>
           </div>
-          <h2 className="forecast-title">3-Day Forecast for {city.name}</h2>
+
+          <h2 className="forecast-title">Three-day forecast for {city.name}</h2>
           <div className="forecast-grid">
             {weather.daily.time.map((date, index) => (
               <article className="forecast-card" key={date}>
@@ -113,70 +131,106 @@ export default async function CityPage({ params }) {
                 <span className="weather-icon" aria-hidden="true">🌦️</span>
                 <span>{conditions[weather.daily.weather_code[index]] || "Variable conditions"}</span>
                 <strong>
-                  {temperature(weather.daily.temperature_2m_max[index], weather.daily_units.temperature_2m_max)}
-                  {" / "}
-                  {temperature(weather.daily.temperature_2m_min[index], weather.daily_units.temperature_2m_min)}
+                  High {temperature(weather.daily.temperature_2m_max[index], weather.daily_units.temperature_2m_max)}
                 </strong>
-                <small>{weather.daily.precipitation_probability_max[index] ?? "—"}% chance of precipitation</small>
+                <strong>
+                  Low {temperature(weather.daily.temperature_2m_min[index], weather.daily_units.temperature_2m_min)}
+                </strong>
+                <small>
+                  {weather.daily.precipitation_probability_max[index] ?? "—"}% chance of precipitation
+                </small>
               </article>
             ))}
           </div>
           <p className="weather-source">
-            Weather data: Open-Meteo · Forecast timestamp: {weather.current.time} ({weather.timezone})
+            Source: Open-Meteo · Data timestamp: {weather.current.time} · Time zone: {weather.timezone}
           </p>
         </section>
       ) : (
         <section className="weather-status" role="status">
-          The forecast service is temporarily unavailable. Please try again shortly.
+          <h2>Live forecast temporarily unavailable</h2>
+          <p>
+            The weather provider did not return a complete forecast for this
+            request. Please try again later or check the National Weather Service
+            for official local alerts. No advertisement is displayed in this
+            unavailable-data state.
+          </p>
+          <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">
+            Visit the National Weather Service
+          </a>
         </section>
       )}
 
       <section className="content-section">
-        <h2>How to read this {city.name} forecast</h2>
+        <h2>How to use the {city.name} weather forecast</h2>
         <p>
-          The current temperature describes the air temperature at the forecast
-          location. “Feels like” estimates how warm or cold it may feel when
-          factors such as humidity and wind are considered. The daily high and
-          low show the forecast temperature range for each day.
+          Start with the current temperature and the “feels like” value. The
+          first describes the measured air temperature in the weather data;
+          the apparent temperature is an estimate of how conditions may feel.
+          Wind and humidity can affect comfort, so consider those readings too.
         </p>
-        <h3>What does the precipitation percentage mean?</h3>
+        <h3>Understand the daily high and low</h3>
         <p>
-          The precipitation probability is the forecast chance of measurable
-          precipitation at the location during the stated period. It does not
-          tell you how long it will rain or how much rain will fall. Check the
-          forecast again before outdoor plans because weather predictions can change.
+          The high and low are the forecast temperature range for each local
+          calendar day. They are not a promise that the temperature will remain
+          within that range at every moment. Conditions can change as new
+          observations and forecast calculations become available.
         </p>
-        <h3>Use forecasts with official alerts</h3>
+        <h3>What the precipitation percentage tells you</h3>
         <p>
-          A general forecast is not a substitute for an emergency warning.
-          For watches, warnings and safety instructions affecting {city.name}
-          and nearby communities, check the <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service</a>.
+          Precipitation probability estimates the chance of measurable
+          precipitation at the forecast location during the period. It does not
+          tell you how many inches of rain will fall or how long precipitation
+          will last. Check precipitation amount separately when available.
+        </p>
+        <h3>Use official alerts for safety decisions</h3>
+        <p>
+          This page is a general forecast summary, not an emergency warning
+          service. For watches, warnings and local safety instructions affecting
+          { " " }{city.name} and nearby communities, consult the{" "}
+          <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">
+            National Weather Service
+          </a>{" "}and local emergency-management authorities.
+        </p>
+        <p className="weather-source">
+          Weather data is supplied by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+          Forecasts are estimates and can change. Values on this page are
+          displayed in US customary units.
         </p>
       </section>
 
       <section className="content-section">
-        <h2>Explore weather in other US cities</h2>
+        <h2>Explore other US city forecasts</h2>
         <div className="city-grid">
-          {popularCities.filter((item) => item.slug !== city.slug).slice(0, 6).map((item) => (
+          {popularCities.filter((item) => item.slug !== city.slug).map((item) => (
             <Link className="city-card" href={`/${item.slug}`} key={item.slug}>
-              <span>{item.name}, {item.region}</span><span className="arrow" aria-hidden="true">↗</span>
+              <span>{item.name}, {item.region}</span>
+              <span className="arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
       </section>
 
       <section className="content-section">
+        <h2>Learn how to read weather information</h2>
+        <p>
+          Read our <Link href="/weather-guides">US weather guide</Link> for
+          explanations of precipitation probability, wind chill, heat index,
+          forecast updates and official weather alerts.
+        </p>
         <h2>Search another location</h2>
         <WeatherSearch />
       </section>
 
-      <div className="ad-wrap" aria-label="Advertisement">
-        <AdUnit format="auto" slot="7697748881" fullWidthResponsive />
-      </div>
+      {weather && (
+        <div className="ad-wrap" aria-label="Advertisement">
+          <AdUnit format="auto" slot="7697748881" fullWidthResponsive />
+        </div>
+      )}
       <p className="disclaimer">
-        Forecasts are estimates and may change. WeatherNow USA is an informational
-        service and is not an official government weather-warning provider.
-        Always follow local authorities during severe weather.
+        WeatherNow USA is an independent informational service, not a
+        government agency or official warning provider. Forecasts are estimates.
+        Follow local authorities during severe weather.
       </p>
     </main>
   );

@@ -9,8 +9,10 @@ export default function Header() {
       </a>
       <nav aria-label="Main navigation">
         <a href="/#cities">US Cities</a>
-        <a href="/#about">About</a>
-        <a href={appUrl} target="_blank" rel="noreferrer">
+        <a href="/states">All States</a>
+        <a href="/weather-guides">Weather Guide</a>
+        <a href="/about">About</a>
+        <a href={appUrl} target="_blank" rel="noopener noreferrer">
           Android App ↗
         </a>
       </nav>
