@@ -1,5 +1,5 @@
 import { popularCities } from "./ui/locations";
-import { usStates, usTerritories } from "./ui/states";
+import { usStates, usTerritories, usFederalDistrict } from "./ui/states";
 
 const siteUrl = "https://weathernow-usa-vercel.vercel.app";
 
@@ -13,7 +13,7 @@ export default function sitemap() {
     ["/cookies", 0.3],
     ["/terms", 0.3],
     ...popularCities.map(({ slug }) => [`/${slug}`, 0.7]),
-    ...[...usStates, ...usTerritories].map(({ slug }) => [`/states/${slug}`, 0.65]),
+    ...[...usStates, usFederalDistrict, ...usTerritories].map(({ slug }) => [`/states/${slug}`, 0.65]),
   ];
 
   return pages.map(([path, priority]) => ({
