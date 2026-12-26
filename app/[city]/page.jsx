@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import WeatherSearch from "../ui/weather-search";
 import AdUnit from "../ui/ad-unit";
@@ -223,9 +224,17 @@ export default async function CityPage({ params }) {
       </section>
 
       {weather && (
-        <div className="ad-wrap" aria-label="Advertisement">
-          <AdUnit format="auto" slot="7697748881" fullWidthResponsive />
-        </div>
+        <>
+          <Script
+            id="google-adsense"
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7950440884088062"
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+          />
+          <div className="ad-wrap" aria-label="Advertisement">
+            <AdUnit format="auto" slot="7697748881" fullWidthResponsive />
+          </div>
+        </>
       )}
       <p className="disclaimer">
         WeatherNow USA is an independent informational service, not a
