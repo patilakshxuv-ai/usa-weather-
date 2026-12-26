@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { popularCities } from "../../ui/locations";
-import { usStates, usTerritories } from "../../ui/states";
+import { usStates, usTerritories, usFederalDistrict } from "../../ui/states";
 import { pageMetadata } from "../../ui/seo";
 
-const places = [...usStates, ...usTerritories];
+const places = [...usStates, usFederalDistrict, ...usTerritories];
 
 export function generateStaticParams() {
   return places.map(({ slug }) => ({ state: slug }));
