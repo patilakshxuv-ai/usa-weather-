@@ -1,7 +1,21 @@
 import Link from "next/link";
 import WeatherSearch from "./ui/weather-search";
 import AdUnit from "./ui/ad-unit";
-import { popularCities } from "./ui/locations";
+
+const cities = [
+  ["New York", "new-york"],
+  ["Los Angeles", "los-angeles"],
+  ["Chicago", "chicago"],
+  ["Houston", "houston"],
+  ["Miami", "miami"],
+  ["Dallas", "dallas"],
+  ["Seattle", "seattle"],
+  ["Boston", "boston"],
+  ["Phoenix", "phoenix"],
+  ["San Francisco", "san-francisco"],
+  ["Atlanta", "atlanta"],
+  ["Denver", "denver"],
+];
 
 const appUrl =
   "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
@@ -47,10 +61,15 @@ export default function HomePage() {
           <span>Plan your next three days.</span>
         </h1>
         <p className="hero-copy">
-          Search a city to explore current weather conditions and a 3-day
-          forecast. Simple weather information for everyday plans.
+          Search any city across the United States to explore current weather conditions and a
+          3-day forecast. Simple weather information for everyday plans.
         </p>
         <WeatherSearch />
+        <a className="hero-app-button" href={appUrl} target="_blank" rel="noreferrer">
+          <span aria-hidden="true">▶</span>
+          Download the Android app on Google Play
+          <span aria-hidden="true">↗</span>
+        </a>
         <div className="trust-line">
           Search US cities · 3-day forecast · Mobile-friendly
         </div>
@@ -69,10 +88,10 @@ export default function HomePage() {
           <p>Choose a location to see its weather forecast.</p>
         </div>
         <div className="city-grid">
-          {popularCities.map(({ name, region, slug }) => (
+          {cities.map(([name, slug]) => (
             <Link className="city-card" href={`/${slug}`} key={slug}>
               <span className="city-icon" aria-hidden="true">⌖</span>
-              <span>{name}, {region}</span>
+              <span>{name}</span>
               <span className="arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
@@ -117,12 +136,7 @@ export default function HomePage() {
         <div className="eyebrow">WEATHER AND FORECAST FOR ANDROID</div>
         <h2>Your weather companion, wherever you go.</h2>
         <p>Get the Weather and Forecast app on Google Play.</p>
-        <a
-          className="button button-light"
-          href={appUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="button button-light" href={appUrl} target="_blank" rel="noreferrer">
           Get it on Google Play ↗
         </a>
       </section>
