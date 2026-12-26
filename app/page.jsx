@@ -2,11 +2,10 @@ import Link from "next/link";
 import WeatherSearch from "./ui/weather-search";
 import AdUnit from "./ui/ad-unit";
 import { popularCities } from "./ui/locations";
-import { usStates, usTerritories } from "./ui/states";
+import { usStates, usTerritories, usFederalDistrict } from "./ui/states";
 
 const appUrl = "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
 const siteUrl = "https://weathernow-usa-vercel.vercel.app";
-const district = { slug: "district-of-columbia", name: "District of Columbia", capital: "Washington" };
 
 export default function HomePage() {
   return (
