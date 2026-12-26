@@ -1,6 +1,5 @@
 import Link from "next/link";
 import WeatherSearch from "./ui/weather-search";
-import AdUnit from "./ui/ad-unit";
 
 const cities = [
   ["New York", "new-york"],
@@ -24,7 +23,7 @@ const siteUrl = "https://weathernow-usa-vercel.vercel.app";
 export default function HomePage() {
   return (
     <main>
-      {/* Keep the original screenshot-matched homepage flow; detailed SEO content stays on dedicated pages. */}
+      {/* Preserve the original homepage design; editorial information lives below the main discovery sections. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -36,7 +35,7 @@ export default function HomePage() {
                 "@id": `${siteUrl}/#website`,
                 url: siteUrl,
                 name: "WeatherNow USA",
-                description: "Local weather conditions and three-day forecasts for cities across the United States.",
+                description: "Local weather conditions and three-day forecasts for selected cities across the United States.",
                 inLanguage: "en-US",
               },
               {
@@ -76,10 +75,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="ad-wrap" aria-label="Advertisement">
-        <AdUnit format="auto" slot="7650656586" fullWidthResponsive />
-      </div>
-
+      {/* No ad unit is placed directly beside the search tool or on this tool-led homepage. */}
       <section className="section" id="cities">
         <div className="section-heading">
           <div>
@@ -140,6 +136,47 @@ export default function HomePage() {
         <a className="button button-light" href={appUrl} target="_blank" rel="noreferrer">
           Get it on Google Play ↗
         </a>
+      </section>
+
+      <section className="content-section">
+        <div className="eyebrow">WEATHER KNOWLEDGE</div>
+        <h2>How to read a three-day weather forecast</h2>
+        <p>
+          A forecast is a planning estimate, not a guarantee. Check the current
+          conditions first, then compare each day's high and low temperatures
+          to understand the expected range. The daily high and low do not mean
+          that the temperature will stay constant throughout the day.
+        </p>
+        <h3>Understand the chance of precipitation</h3>
+        <p>
+          A precipitation percentage describes the forecast likelihood of
+          measurable precipitation for a location and forecast period. It does
+          not tell you how many inches of rain will fall or how long it will
+          rain. Look at the expected precipitation amount separately when it
+          is available, and check the forecast again before time-sensitive
+          outdoor plans.
+        </p>
+        <h3>Consider wind, humidity and apparent temperature</h3>
+        <p>
+          The “feels like” value can differ from the air temperature because
+          wind and humidity affect how conditions feel. Wind gusts can also be
+          more important than the average wind speed for exposed locations and
+          outdoor activities. Use the displayed units when comparing readings.
+        </p>
+        <h3>Use official alerts for hazardous weather</h3>
+        <p>
+          WeatherNow USA is an independent forecast-information website. It
+          does not issue official watches or warnings. For severe weather,
+          flooding, winter storms and emergency instructions, check the
+          <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer"> National Weather Service</a>
+          and follow local authorities.
+        </p>
+        <p>
+          For a fuller explanation of forecast terms, uncertainty and weather
+          alerts, read our <Link href="/weather-guides">US weather guide</Link>.
+          Learn about the publisher and data sources on the
+          <Link href="/about"> About WeatherNow USA</Link> page.
+        </p>
       </section>
     </main>
   );
