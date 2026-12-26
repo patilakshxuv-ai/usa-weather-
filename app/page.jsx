@@ -61,6 +61,25 @@ export default function HomePage() {
           <p>From the Northeast to Hawaii, look up local conditions in every US state and territory where location data is available.</p>
         </div>
         <p className="trust-line">West Coast · Mountain West · Midwest · South · Northeast · Pacific &amp; Alaska</p>
+      </section>
+
+      <section className="section" id="cities">
+        <div className="section-heading">
+          <div><div className="eyebrow">EXPLORE LOCAL WEATHER</div><h2>Popular US cities</h2></div>
+          <p>Select a city to view its current conditions and forecast.</p>
+        </div>
+        <div className="city-grid">
+          {popularCities.map(({ name, region, slug }) => (
+            <Link className="city-card" href={`/${slug}`} key={slug}>
+              <span className="city-icon" aria-hidden="true">⌖</span>
+              <span>{name}, {region}</span>
+              <span className="arrow" aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="states">
         <div className="section-heading">
           <div><div className="eyebrow">ALL 50 US STATES</div><h2>Browse state weather</h2></div>
           <p>Choose a state to open its capital-city weather information and official forecast resources.</p>
@@ -76,29 +95,13 @@ export default function HomePage() {
         </div>
         <div className="section-heading">
           <div><div className="eyebrow">WASHINGTON, D.C. &amp; TERRITORIES</div><h2>Complete US coverage</h2></div>
-          <p>Explore the District of Columbia and inhabited US territories.</p>
+          <p>Check the District of Columbia and inhabited US territories.</p>
         </div>
         <div className="city-grid">
-          {[district, ...usTerritories].map((place) => (
+          {[usFederalDistrict, ...usTerritories].map((place) => (
             <Link className="city-card" href={`/states/${place.slug}`} key={place.slug}>
               <span className="city-icon" aria-hidden="true">⌖</span>
               <span>{place.name} <small>{place.capital}</small></span>
-              <span className="arrow" aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section" id="cities">
-        <div className="section-heading">
-          <div><div className="eyebrow">EXPLORE LOCAL WEATHER</div><h2>Popular US cities</h2></div>
-          <p>Select a city to view its current conditions and forecast.</p>
-        </div>
-        <div className="city-grid">
-          {popularCities.map(({ name, region, slug }) => (
-            <Link className="city-card" href={`/${slug}`} key={slug}>
-              <span className="city-icon" aria-hidden="true">⌖</span>
-              <span>{name}, {region}</span>
               <span className="arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
