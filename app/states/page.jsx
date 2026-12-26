@@ -1,29 +1,33 @@
-import Link from "next/link";
-import { usStates, usTerritories, usFederalDistrict } from "../ui/states";
 import { pageMetadata } from "../ui/seo";
 
-export const metadata = pageMetadata({
-  title: "US States & Territories Weather Directory",
-  description: "Browse weather information by all 50 US states and the five inhabited US territories, with state capitals and available city forecasts.",
-  path: "/states",
-});
+export const metadata = {
+  ...pageMetadata({
+    title: "US States & Territories Weather Directory",
+    description: "WeatherNow USA currently publishes detailed forecast pages for selected US cities. Use the city directory for available forecasts.",
+    path: "/states",
+  }),
+  robots: { index: false, follow: true },
+};
 
 export default function StatesDirectoryPage() {
   return (
     <main className="result-main">
-      <Link className="back-link" href="/">← WeatherNow USA</Link>
-      <div className="eyebrow">UNITED STATES WEATHER DIRECTORY</div>
-      <h1>Weather by US state and territory</h1>
-      <p className="hero-copy">Browse all 50 states, the District of Columbia and the five inhabited US territories. Select a location to see its capital, relevant forecast links where available, and official weather information sources.</p>
+      <a className="back-link" href="/">← WeatherNow USA</a>
+      <div className="eyebrow">WEATHER COVERAGE</div>
+      <h1>Weather forecast coverage</h1>
       <section className="content-section">
-        <h2>All 50 states</h2>
-        <ul className="city-grid">
-          {usStates.map((state) => <li key={state.slug}><Link href={`/states/${state.slug}`}>{state.name} ({state.code})</Link></li>)}
-        </ul>
-        <h2>District of Columbia</h2>\n        <ul className="city-grid"><li><Link href={`/states/${usFederalDistrict.slug}`}>{usFederalDistrict.name}</Link></li></ul>\n        <h2>US territories</h2>
-        <ul className="city-grid">
-          {usTerritories.map((place) => <li key={place.slug}><Link href={`/states/${place.slug}`}>{place.name}</Link></li>)}
-        </ul>
+        <h2>Currently available city forecasts</h2>
+        <p>
+          WeatherNow USA provides detailed, data-backed three-day forecast
+          pages for a selected group of US cities. We do not currently publish
+          complete forecast coverage for every state, territory, town or
+          community. Choose one of the available city forecasts to see the
+          latest returned weather information.
+        </p>
+        <p>
+          For an exact location not listed here, use the National Weather
+          Service forecast tools at <a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">weather.gov</a>.
+        </p>
       </section>
     </main>
   );
