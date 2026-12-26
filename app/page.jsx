@@ -3,8 +3,7 @@ import WeatherSearch from "./ui/weather-search";
 import AdUnit from "./ui/ad-unit";
 import { popularCities } from "./ui/locations";
 
-const appUrl =
-  "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
+const appUrl = "https://play.google.com/store/apps/details?id=com.akshaypatil.weatherandrainforecast";
 const siteUrl = "https://weathernow-usa-vercel.vercel.app";
 
 export default function HomePage() {
@@ -21,8 +20,7 @@ export default function HomePage() {
                 "@id": `${siteUrl}/#website`,
                 url: siteUrl,
                 name: "WeatherNow USA",
-                description:
-                  "Local weather conditions and three-day forecasts for cities across the United States.",
+                description: "Local weather conditions and three-day forecasts for selected cities across the United States.",
                 inLanguage: "en-US",
               },
               {
@@ -33,126 +31,111 @@ export default function HomePage() {
                 applicationCategory: "WeatherApplication",
                 installUrl: appUrl,
                 url: appUrl,
-                description:
-                  "Weather and forecast information for checking conditions on Android.",
+                description: "Weather and forecast information for checking conditions on Android.",
               },
             ],
           }).replace(/</g, "\\u003c"),
         }}
       />
       <section className="hero">
-        <div className="eyebrow">LOCAL WEATHER • UNITED STATES</div>
-        <h1>
-          Know your weather.
-          <br />
-          <span>Plan your next three days.</span>
-        </h1>
+        <div className="eyebrow">LOCAL WEATHER · UNITED STATES</div>
+        <h1>Know your weather.<br /><span>Plan your next three days.</span></h1>
         <p className="hero-copy">
-          Search a city to explore current weather conditions and a 3-day
-          forecast. Simple weather information for everyday plans.
+          Search a city for current weather conditions, temperature, humidity,
+          wind and a three-day forecast. Use the information to prepare for
+          commutes, errands and outdoor plans.
         </p>
         <WeatherSearch />
-        <a
-          className="app-download-button"
-          href={appUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span aria-hidden="true">▶</span>
-          Download the Android app on Google Play
-          <span aria-hidden="true">↗</span>
+        <a className="app-download-button" href={appUrl} target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">▶</span> Download the Android app on Google Play <span aria-hidden="true">↗</span>
         </a>
-        <div className="trust-line">
-          Search US cities · 3-day forecast · Mobile-friendly
-        </div>
+        <div className="trust-line">City weather · 3-day outlook · Mobile-friendly</div>
       </section>
-
-      <div className="ad-wrap" aria-label="Advertisement">
-        <AdUnit />
-      </div>
 
       <section className="section" id="cities">
         <div className="section-heading">
-          <div>
-            <div className="eyebrow">EXPLORE LOCAL WEATHER</div>
-            <h2>Popular US cities</h2>
-          </div>
-          <p>Choose a location to see its weather forecast.</p>
+          <div><div className="eyebrow">EXPLORE LOCAL WEATHER</div><h2>Popular US cities</h2></div>
+          <p>Select a city to view its current conditions and forecast.</p>
         </div>
         <div className="city-grid">
-          {popularCities.map(({ name, slug }) => (
+          {popularCities.map(({ name, region, slug }) => (
             <Link className="city-card" href={`/${slug}`} key={slug}>
-              <span className="city-icon" aria-hidden="true">
-                ⌖
-              </span>
-              <span>{name}</span>
-              <span className="arrow" aria-hidden="true">
-                ↗
-              </span>
+              <span className="city-icon" aria-hidden="true">⌖</span>
+              <span>{name}, {region}</span>
+              <span className="arrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </div>
       </section>
 
-      <div className="ad-wrap" aria-label="Advertisement">
-        <AdUnit
-          format="fluid"
-          layoutKey="-6t+ed+2i-1n-4w"
-          slot="7618032841"
-        />
-      </div>
-
       <section className="feature-band" id="about">
         <div>
           <div className="eyebrow">WEATHER AT A GLANCE</div>
-          <h2>Make everyday plans with more confidence.</h2>
+          <h2>Make everyday plans with more information.</h2>
           <p>
-            Check local conditions and look ahead with a three-day forecast
-            before commuting, travelling or planning outdoor activities.
+            A forecast is a planning aid, not a guarantee. Compare current
+            conditions with the coming days and check again as the forecast updates.
           </p>
         </div>
         <div className="feature-list">
-          <div>
-            ☁️{" "}
-            <span>
-              <b>Local conditions</b>
-              <small>Look up weather for a selected city.</small>
-            </span>
-          </div>
-          <div>
-            📅{" "}
-            <span>
-              <b>3-day forecast</b>
-              <small>See upcoming conditions for the next three days.</small>
-            </span>
-          </div>
-          <div>
-            📱{" "}
-            <span>
-              <b>Take it with you</b>
-              <small>Get the Android app for convenient weather checks.</small>
-            </span>
-          </div>
+          <div>☁️ <span><b>Current conditions</b><small>Temperature, humidity, apparent temperature and wind.</small></span></div>
+          <div>📅 <span><b>Three-day outlook</b><small>Daily high and low temperatures and precipitation probability.</small></span></div>
+          <div>📱 <span><b>Android app</b><small>Open the app listing on Google Play for mobile weather checks.</small></span></div>
         </div>
       </section>
 
-      <div className="ad-wrap" aria-label="Advertisement">
-        <AdUnit format="auto" slot="7650656586" fullWidthResponsive />
-      </div>
+      <section className="content-section">
+        <div className="eyebrow">WEATHER BASICS</div>
+        <h2>Understand the numbers in a forecast</h2>
+        <article>
+          <h3>Air temperature and “feels like” temperature</h3>
+          <p>
+            Air temperature measures how warm or cold the air is at a location.
+            The apparent or “feels like” temperature estimates how it may feel
+            to people, taking relevant weather factors into account. These values
+            can differ, so check both when choosing clothing or planning time outside.
+          </p>
+        </article>
+        <article>
+          <h3>Precipitation probability is not rainfall amount</h3>
+          <p>
+            A precipitation probability is the chance of measurable precipitation
+            during a forecast period at a location. It does not describe the
+            expected duration or volume of rain. Look for rainfall amount data
+            separately when you need to understand how much precipitation may fall.
+          </p>
+        </article>
+        <article>
+          <h3>Why forecasts change</h3>
+          <p>
+            Forecasts use observations and numerical weather models to estimate
+            future conditions. New observations and model updates can change the
+            outlook, especially farther into the future. Recheck before important
+            outdoor activities and use official warnings for urgent decisions.
+          </p>
+        </article>
+        <article>
+          <h3>Where to find official US weather warnings</h3>
+          <p>
+            WeatherNow USA provides general forecast information. For official
+            watches, warnings and emergency guidance, consult the
+            {" "}<a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service</a>
+            {" "}and follow local emergency-management instructions.
+          </p>
+        </article>
+        <p className="weather-source">Forecast data is provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Please review its attribution and usage terms.</p>
+      </section>
 
       <section className="app-cta">
         <div className="eyebrow">WEATHER AND FORECAST FOR ANDROID</div>
         <h2>Your weather companion, wherever you go.</h2>
         <p>Get the Weather and Forecast app on Google Play.</p>
-        <a
-          className="button button-light"
-          href={appUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Get it on Google Play ↗
-        </a>
+        <a className="button button-light" href={appUrl} target="_blank" rel="noopener noreferrer">Get it on Google Play ↗</a>
       </section>
+
+      <div className="ad-wrap" aria-label="Advertisement">
+        <AdUnit format="auto" slot="7650656586" fullWidthResponsive />
+      </div>
     </main>
   );
 }
