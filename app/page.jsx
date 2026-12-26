@@ -91,15 +91,15 @@ export default function HomePage() {
           <h3>Air temperature and “feels like” temperature</h3>
           <p>
             Air temperature measures how warm or cold the air is at a location.
-            The apparent or “feels like” temperature estimates how it may feel
-            to people, taking relevant weather factors into account. These values
-            can differ, so check both when choosing clothing or planning time outside.
+            Apparent temperature estimates how conditions may feel when factors
+            such as humidity and wind are considered. These values can differ,
+            so check both when choosing clothing or planning time outside.
           </p>
         </article>
         <article>
           <h3>Precipitation probability is not rainfall amount</h3>
           <p>
-            A precipitation probability is the chance of measurable precipitation
+            Precipitation probability is the chance of measurable precipitation
             during a forecast period at a location. It does not describe the
             expected duration or volume of rain. Look for rainfall amount data
             separately when you need to understand how much precipitation may fall.
@@ -123,7 +123,20 @@ export default function HomePage() {
             {" "}and follow local emergency-management instructions.
           </p>
         </article>
-        <p className="weather-source">Forecast data is provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Please review its attribution and usage terms.</p>
+        <p className="weather-source">
+          Forecast data is provided by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+          See our <Link href="/about">publisher and data information</Link>.
+        </p>
+      </section>
+
+      <section className="content-section guide-promo">
+        <div className="eyebrow">PRACTICAL WEATHER EDUCATION</div>
+        <h2>Learn how to interpret weather forecasts</h2>
+        <p>
+          Our US weather guide explains precipitation probability, wind chill,
+          heat index, severe-weather alerts and the limits of forecast models.
+        </p>
+        <Link className="button" href="/weather-guides">Read the US weather guide ↗</Link>
       </section>
 
       <section className="app-cta">
